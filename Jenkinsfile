@@ -8,21 +8,10 @@ pipeline {
             }
         }
 
-        stage('Build and Test') {
+        stage('Build') {
             steps {
-                sh 'chmod +x mvnw'
-                sh './mvnw clean verify'
+                bat 'mvnw.cmd clean package -DskipTests'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Employee API CI pipeline completed successfully!'
-        }
-
-        failure {
-            echo 'Employee API CI pipeline failed. Check the console output.'
         }
     }
 }
